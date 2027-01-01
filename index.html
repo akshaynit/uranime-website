@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d1d">
-  <meta name="description" content="Connect with anime friends, keep episode memories and reviews in your personal Journal, and choose which friends can see what you share on urAnime.">
-  <title>urAnime — Private Anime Social App for Friends, Journals &amp; Memories</title>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="preload" as="image" href="/assets/screenshots/home-your-anime-world.webp">
+  <meta name="description" content="Meet anime friends, organise your anime Library, save episode memories and reviews, and choose what to share in the urAnime anime social app.">
+  <title>urAnime — Anime Social App for Friends, Journals &amp; Memories</title>
   <link rel="canonical" href="https://uranime.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="urAnime">
   <meta property="og:title" content="urAnime — Your Anime. Your Memories. Your People.">
-  <meta property="og:description" content="Connect with anime friends, keep episode memories and reviews in your personal Journal, and choose which friends can see what you share.">
+  <meta property="og:description" content="Meet anime friends, organise your anime Library, save episode memories and reviews, and choose what to share in the urAnime anime social app.">
   <meta property="og:url" content="https://uranime.com/">
   <meta property="og:image" content="https://uranime.com/assets/og/uranime-social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -20,7 +22,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="urAnime — Your Anime. Your Memories. Your People.">
-  <meta name="twitter:description" content="Connect with anime friends, keep episode memories and reviews in your personal Journal, and choose which friends can see what you share.">
+  <meta name="twitter:description" content="Meet anime friends, organise your anime Library, save episode memories and reviews, and choose what to share in the urAnime anime social app.">
   <meta name="twitter:image" content="https://uranime.com/assets/og/uranime-social-preview.png">
 
   <script type="application/ld+json">
@@ -32,7 +34,14 @@
     "operatingSystem": "Android",
     "installUrl": "https://play.google.com/store/apps/details?id=app.uranime.mobile",
     "url": "https://uranime.com/",
-    "description": "A private social space for anime fans to connect with friends, keep personal Journals of episode memories and reviews, and choose what they share."
+    "description": "An anime social app where fans can find friends, organise a Library, keep episode memories and reviews, and choose what they share.",
+    "screenshot": [
+      "https://uranime.com/assets/screenshots/home-your-anime-world.webp",
+      "https://uranime.com/assets/screenshots/find-your-anime-friends.webp",
+      "https://uranime.com/assets/screenshots/anime-library.webp",
+      "https://uranime.com/assets/screenshots/anime-journals.webp",
+      "https://uranime.com/assets/screenshots/discover-anime.webp"
+    ]
   }
   </script>
 
@@ -103,6 +112,19 @@
     .media-frame { position: relative; display: grid; min-width: 0; min-height: 240px; place-items: center; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.16); border-radius: 26px; background: linear-gradient(145deg,#28203f,#171226); box-shadow: var(--shadow); }
     .media-frame::before { position: absolute; z-index: -1; inset: 0; content: ""; background: radial-gradient(circle at 70% 15%,rgba(167,139,250,.23),transparent 55%), linear-gradient(145deg,rgba(255,255,255,.035),transparent 55%); }
     .media-frame img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Real app captures are portrait compositions: show the whole image, never crop UI. */
+    .screen-frame { width: min(100%, 410px); min-height: 0; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 28px; background: #090810; }
+    .screen-frame img { object-fit: contain; }
+    .hero-media.screen-frame { width: min(100%, 410px); min-height: 0; max-height: 730px; }
+    .section-media.screen-frame { width: min(100%, 390px); min-height: 0; }
+    .media-tag { z-index: 2; }
+    .screen-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: start; }
+    .screen-card { display: grid; grid-template-columns: minmax(190px, .82fr) 1fr; gap: 24px; align-items: center; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, #211a35, #171326); }
+    .screen-card .screen-frame { width: 100%; max-width: 330px; }
+    .screen-card h3 { margin: 8px 0 10px; font-size: 1.35rem; letter-spacing: -.035em; }
+    .screen-card p { margin: 0; color: var(--muted); }
+    .screen-card .kicker { margin-bottom: 4px; }
+    .screen-caption { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; width: fit-content; padding: 7px 11px; border: 1px solid #ffffff22; border-radius: 999px; background: rgba(16,13,29,.84); color: #eee8ff; font-size: .75rem; backdrop-filter: blur(10px); }
     .media-frame.has-image .media-placeholder { display: none; }
     .media-frame code { padding: 2px 5px; border-radius: 5px; background: rgba(0,0,0,.24); color: #e7dcff; font-size: .85em; }
     .media-placeholder { display: grid; width: 100%; min-height: inherit; align-content: center; justify-items: center; gap: 10px; padding: 30px; text-align: center; color: var(--muted); }
@@ -173,6 +195,8 @@
       .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 56px; }
       .hero-media, .hero-media .media-placeholder { min-height: 360px; }
       .section-grid, .privacy-panel { grid-template-columns: 1fr; gap: 28px; }
+      .screen-card { grid-template-columns: minmax(170px, .72fr) 1fr; }
+      .screen-gallery { grid-template-columns: 1fr; }
       .section-grid.reverse .section-copy, .section-grid.reverse .section-media { order: initial; }
       .feature-grid { grid-template-columns: repeat(2,1fr); }
       .steps { grid-template-columns: repeat(2,1fr); row-gap: 28px; }
@@ -189,7 +213,10 @@
       .hero-media, .hero-media .media-placeholder { min-height: 285px; }
       section { padding: 66px 0; }
       .feature-grid, .two-shots, .steps { grid-template-columns: 1fr; }
-      .two-shots .media-frame, .two-shots .media-placeholder { min-height: 270px; }
+      .screen-card { grid-template-columns: minmax(120px, .72fr) 1fr; gap: 16px; padding: 14px; border-radius: 22px; }
+      .screen-card h3 { font-size: 1.1rem; }
+      .screen-card p { font-size: .9rem; }
+      .screen-card .screen-frame { max-width: 240px; }
       .privacy-panel { padding: 27px 20px; border-radius: 24px; }
       .cta-panel { padding: 44px 20px; border-radius: 24px; }
       .trust-inner { display: grid; grid-template-columns: 1fr 1fr; }
@@ -228,10 +255,9 @@
         </div>
         <p class="fine-print">Connect with friends. Keep the moments. Choose what gets shared.</p>
       </div>
-      <figure class="media-frame hero-media" data-screenshot="home-your-anime-circle.webp">
-        <div class="media-placeholder"><span class="placeholder-icon" aria-hidden="true">▣</span><strong>Home · Your Anime Circle</strong><small>Add the real app screenshot here: <code>assets/screenshots/home-your-anime-circle.webp</code></small></div>
-        <img src="/assets/screenshots/home-your-anime-circle.webp" alt="urAnime Home screen showing Your Anime Circle" loading="eager" onload="this.parentElement.classList.add('has-image')" onerror="this.hidden=true">
-        <figcaption class="media-tag">Your home in urAnime</figcaption>
+      <figure class="media-frame screen-frame hero-media">
+        <img src="/assets/screenshots/home-your-anime-world.webp" alt="urAnime home screen showing the anime journey, Library, Journals, Connections and profile shortcuts" width="1080" height="1920" loading="eager" fetchpriority="high" decoding="async">
+        <figcaption class="media-tag">Your anime world</figcaption>
       </figure>
     </div>
 
@@ -256,9 +282,9 @@
             <li><span class="check" aria-hidden="true">✓</span><span>Share with accepted connections using individual access controls.</span></li>
           </ul>
         </div>
-        <figure class="media-frame section-media" data-screenshot="connections.webp">
-          <div class="media-placeholder"><span class="placeholder-icon" aria-hidden="true">☻</span><strong>Connections screen</strong><small>Add <code>assets/screenshots/connections.webp</code></small></div>
-          <img src="/assets/screenshots/connections.webp" alt="urAnime Connections screen with username search and connection requests" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.hidden=true">
+        <figure class="media-frame screen-frame section-media">
+          <img src="/assets/screenshots/find-your-anime-friends.webp" alt="urAnime Connections screen with username search, incoming requests and accepted friends" width="1080" height="1920" loading="lazy" decoding="async">
+          <figcaption class="media-tag">Find your anime friends</figcaption>
         </figure>
       </div>
     </section>
@@ -269,14 +295,18 @@
         <h2>Keep the moments that stay with you.</h2>
         <p>Some episodes deserve more than a progress check. Save personal memories and write your anime reviews in your Journal.</p>
       </div>
-      <div class="two-shots">
-        <figure class="media-frame" data-screenshot="hajime-no-ippo-my-memories.webp">
-          <div class="media-placeholder"><span class="placeholder-icon" aria-hidden="true">♡</span><strong>Hajime no Ippo · My Memories</strong><small>Add <code>assets/screenshots/hajime-no-ippo-my-memories.webp</code></small></div>
-          <img src="/assets/screenshots/hajime-no-ippo-my-memories.webp" alt="Hajime no Ippo: Rising My Memories view in urAnime" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.hidden=true">
-        </figure>
-        <figure class="media-frame" data-screenshot="hajime-no-ippo-my-anime-review.webp">
-          <div class="media-placeholder"><span class="placeholder-icon" aria-hidden="true">✎</span><strong>Hajime no Ippo · My Anime Review</strong><small>Add <code>assets/screenshots/hajime-no-ippo-my-anime-review.webp</code></small></div>
-          <img src="/assets/screenshots/hajime-no-ippo-my-anime-review.webp" alt="Hajime no Ippo: Rising My Anime Review view in urAnime" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.hidden=true">
+      <div class="section-grid">
+        <div class="section-copy">
+          <h3>Revisit your anime, your way.</h3>
+          <p>Browse your Journal by anime or switch to a timeline view. Keep episode memories and anime reviews together, ready to revisit when a series stays with you.</p>
+          <ul class="detail-list">
+            <li><span class="check" aria-hidden="true">✓</span><span>Find memories grouped around the anime they belong to.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Switch to a timeline to revisit moments in order.</span></li>
+          </ul>
+        </div>
+        <figure class="media-frame screen-frame section-media">
+          <img src="/assets/screenshots/anime-journals.webp" alt="urAnime My Journals screen with By Anime and Timeline views and anime memory counts" width="1080" height="1920" loading="lazy" decoding="async">
+          <figcaption class="media-tag">Your anime memories</figcaption>
         </figure>
       </div>
     </section>
@@ -296,13 +326,13 @@
       </div>
       <div class="section-grid" style="margin-top:42px">
         <div class="section-copy">
-          <div class="kicker">Manage it person by person</div>
-          <h3>Your sharing settings stay in your hands.</h3>
-          <p>Set Profile, Library and Journal visibility for each accepted connection. You decide who gets access; don't assume that connecting automatically makes everything visible.</p>
+          <div class="kicker">A clear view of what is shared</div>
+          <h3>See each connection's shared anime space.</h3>
+          <p>When a connection shares with you, their space shows which areas are available — such as their profile, Library or Journal. Connecting does not make every part of someone's anime life public.</p>
         </div>
-        <figure class="media-frame section-media" data-screenshot="per-connection-journal-sharing.webp">
-          <div class="media-placeholder"><span class="placeholder-icon" aria-hidden="true">⚙</span><strong>Per-connection sharing settings</strong><small>Add <code>assets/screenshots/per-connection-journal-sharing.webp</code></small></div>
-          <img src="/assets/screenshots/per-connection-journal-sharing.webp" alt="urAnime per-connection settings for Profile, Library and Journal sharing" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.hidden=true">
+        <figure class="media-frame screen-frame section-media">
+          <img src="/assets/screenshots/connection-shared-space.webp" alt="A urAnime connection's anime space showing the Profile, Library and Journal areas shared with the viewer" width="1080" height="1920" loading="lazy" decoding="async">
+          <figcaption class="media-tag">Shared by your connections</figcaption>
         </figure>
       </div>
     </section>
@@ -319,15 +349,21 @@
             <li><span class="check" aria-hidden="true">✓</span><span>Shared With You is a separate destination from Your Anime Feed.</span></li>
           </ul>
         </div>
-        <figure class="media-frame section-media" data-screenshot="account-b-your-anime-feed.webp">
-          <div class="media-placeholder"><span class="placeholder-icon" aria-hidden="true">▤</span><strong>Account B · Your Anime Feed</strong><small>Add <code>assets/screenshots/account-b-your-anime-feed.webp</code></small></div>
-          <img src="/assets/screenshots/account-b-your-anime-feed.webp" alt="Account B Your Anime Feed showing a Journal item shared by a connection" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.hidden=true">
+        <figure class="media-frame screen-frame section-media">
+          <img src="/assets/screenshots/your-anime-feed.webp" alt="urAnime Your Anime Feed showing recent Journal entries, anime added to a friend's Library and episode progress shared by a connection" width="1080" height="1920" loading="lazy" decoding="async">
+          <figcaption class="media-tag">Keep up with your people</figcaption>
         </figure>
       </div>
-      <div class="feature-card" style="margin-top:24px;min-height:0">
-        <div class="feature-icon" aria-hidden="true">⇢</div>
-        <h3>Shared With You</h3>
-        <p>Shared With You is a distinct destination for content shared with your account. It is separate from the friend activity cards in Your Anime Feed.</p>
+      <div class="section-grid" style="margin-top:42px">
+        <div class="section-copy">
+          <div class="kicker">Shared With You</div>
+          <h3>Browse the Library a friend has chosen to share.</h3>
+          <p>Shared With You is a separate destination from Your Anime Feed. Here you can browse the anime a connection has made available to you, in a read-only view.</p>
+        </div>
+        <figure class="media-frame screen-frame section-media">
+          <img src="/assets/screenshots/shared-library.webp" alt="urAnime Shared content screen showing a friend's shared anime Library in a read-only view" width="1080" height="1920" loading="lazy" decoding="async">
+          <figcaption class="media-tag">Shared anime, your way</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -337,9 +373,29 @@
         <h2>Everything that supports the story.</h2>
         <p>Alongside your circle and Journal, urAnime brings your anime organisation tools together.</p>
       </div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-icon" aria-hidden="true">✧</div><h3>Discover</h3><p>Explore anime and find your next series to watch.</p></article>
-        <article class="feature-card"><div class="feature-icon" aria-hidden="true">▣</div><h3>Library</h3><p>Keep the anime you follow organised in one place.</p></article>
+      <div class="screen-gallery" aria-label="More urAnime app screens">
+        <article class="screen-card">
+          <figure class="media-frame screen-frame">
+            <img src="/assets/screenshots/anime-library.webp" alt="urAnime Library screen showing saved anime, watching status and episode progress controls" width="1080" height="1920" loading="lazy" decoding="async">
+          </figure>
+          <div>
+            <div class="kicker">My Library</div>
+            <h3>Keep your watchlist moving.</h3>
+            <p>Organise saved anime by status and keep episode progress up to date as you watch.</p>
+          </div>
+        </article>
+        <article class="screen-card">
+          <figure class="media-frame screen-frame">
+            <img src="/assets/screenshots/discover-anime.webp" alt="urAnime Discover screen with anime search, Currently Airing, Popular with Fans and All-Time Greats" width="1080" height="1920" loading="lazy" decoding="async">
+          </figure>
+          <div>
+            <div class="kicker">Discover</div>
+            <h3>Find your next favourite.</h3>
+            <p>Search anime and explore currently airing titles, fan favourites and all-time greats.</p>
+          </div>
+        </article>
+      </div>
+      <div class="feature-grid" style="margin-top:24px">
         <article class="feature-card"><div class="feature-icon" aria-hidden="true">◷</div><h3>Episode progress</h3><p>Keep your progress up to date as you watch.</p></article>
         <article class="feature-card"><div class="feature-icon" aria-hidden="true">⇩</div><h3>Import</h3><p>Bring supported anime lists into your urAnime space.</p></article>
         <article class="feature-card"><div class="feature-icon" aria-hidden="true">✦</div><h3>Anime Wrapped</h3><p>Look back on your anime year and the stories you spent time with.</p></article>
@@ -369,7 +425,7 @@
       <div class="faq-list">
         <details><summary>Is Your Anime Feed public?</summary><p>No. The Feed is not a public global timeline. It can show individual Journal cards shared by accepted connections according to their sharing settings.</p></details>
         <details><summary>Does connecting with someone automatically share my Journal?</summary><p>No. You choose what an accepted connection can access. Profile, Library and Journal sharing can be controlled separately for each connection.</p></details>
-        <details><summary>What can I keep in my Journal?</summary><p>Your Journal includes personal episode memories and anime reviews, including My Memories and My Anime Review.</p></details>
+        <details><summary>How is my Journal organised?</summary><p>Your Journal can be browsed by anime or as a timeline, bringing personal episode memories and anime reviews together.</p></details>
         <details><summary>Is Shared With You the same as Your Anime Feed?</summary><p>No. Shared With You is described as a separate destination from Your Anime Feed.</p></details>
         <details><summary>Where can I get urAnime?</summary><p>urAnime is available for Android through Google Play. Use the Get urAnime button to open the app listing.</p></details>
       </div>
@@ -392,7 +448,6 @@
         <a href="https://play.google.com/store/apps/details?id=app.uranime.mobile" target="_blank" rel="noopener">Google Play</a>
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/delete-account">Delete Account</a>
-        <a href="https://play.google.com/store/apps/details?id=app.uranime.mobile" target="_blank" rel="noopener">Contact / Support details</a>
       </nav>
     </div>
   </footer>

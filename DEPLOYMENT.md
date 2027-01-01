@@ -1,23 +1,62 @@
-# urAnime website refresh — deployment notes
+# urAnime website refresh — screenshot patch
 
-This is a static GitHub Pages site update for `akshaynit/uranime-website`.
+Repository: `akshaynit/uranime-website`
+Target branch: `main`
+Expected Pages source: repository root (`/`)
+Custom domain: `uranime.com` — preserve the existing `CNAME` file.
 
-## Files in this update
+## Included changes
 
-- `index.html` — refreshed homepage, private-social positioning, feature order, FAQ, Play Store CTAs, metadata and MobileApplication schema.
-- `robots.txt` — crawler rules and sitemap location.
-- `sitemap.xml` — homepage, privacy policy and delete-account URLs.
-- `assets/og/uranime-social-preview.png` — Open Graph / X share image.
-- `assets/screenshots/` — add the six real app screenshots listed in `SCREENSHOTS.md`.
+- `index.html` — refreshed homepage copy, responsive real-screenshot presentation, feature sections, FAQs, Play Store CTAs, metadata and MobileApplication structured data.
+- `assets/screenshots/` — eight supplied 1080 × 1920 WebP screenshots used directly by the homepage.
+- `assets/og/uranime-social-preview.png` — 1200 × 630 social sharing image.
+- `robots.txt` and `sitemap.xml` — crawler discovery files.
+- `SCREENSHOTS.md` — image map and public-content review notes.
+
+## Local apply workflow
+
+The included `apply-website-patch.sh` applies the package to an existing clean checkout. It does **not** run `git fetch`, `git pull`, change remotes, authenticate, switch branches, commit, or push. It backs up files outside the repository, preserves `CNAME`, and copies the screenshot directory as well as the website files.
+
+```bash
+unzip -o ~/Downloads/uranime-website-deploy-kit-v2.zip -d ~/Downloads
+bash ~/Downloads/uranime-website-deploy-kit-v2/apply-website-patch.sh \
+  ~/Downloads/uranime-website-deploy-kit-v2/uranime-site-refresh \
+  ~/uranime-website
+```
+
+Review before committing:
+
+```bash
+cd ~/uranime-website
+git diff --check
+git status --short
+git diff --stat
+git diff -- index.html
+```
+
+Then, when satisfied:
+
+```bash
+git add index.html robots.txt sitemap.xml SCREENSHOTS.md DEPLOYMENT.md \
+  assets/og/uranime-social-preview.png assets/screenshots/
+git diff --cached --check
+git diff --cached --stat
+git commit -m "Add urAnime website screenshots and refresh homepage"
+git push origin main
+```
+
+Use the existing Git/SSH credentials configured on the machine. No GitHub token or `gh` CLI is required by this patch script. If `git push` is rejected, inspect branch protection or whether `origin/main` has advanced; do not force-push.
 
 ## Before publishing
 
-1. Add and review the six real screenshots listed in `SCREENSHOTS.md`.
-2. Verify that `https://play.google.com/store/apps/details?id=app.uranime.mobile` opens the current live listing on Android and desktop.
-3. Check `/privacy-policy` and `/delete-account` on the deployed domain to confirm the existing Jekyll permalink configuration still resolves both pages.
-4. Preview the page at mobile and desktop widths; check image loading, focus states, contrast and heading order.
-5. Validate the title, description, canonical URL, Open Graph / X tags, JSON-LD, `robots.txt` and `sitemap.xml`.
-6. Deploy through the repository's existing GitHub Pages publishing source. Do not change the existing `CNAME` (`uranime.com`).
-7. After deployment, confirm HTTPS, then submit `https://uranime.com/sitemap.xml` in Google Search Console.
+1. Review the visible demo names, avatars, anime titles and episode details in `assets/screenshots/` for public-display approval.
+2. Confirm Settings → Pages publishes `main` from `/` (or adapt the `--site-dir` argument in the script if your Pages source differs).
+3. Verify the live Play Store URL: `https://play.google.com/store/apps/details?id=app.uranime.mobile`.
+4. Test `/privacy-policy` and `/delete-account` on `https://uranime.com/`.
+5. Preview at desktop and mobile sizes, then check image loading and keyboard focus.
+6. After Pages publishes, verify `https://uranime.com/`, `https://uranime.com/robots.txt` and `https://uranime.com/sitemap.xml`.
+7. In Google Search Console, inspect the homepage and submit `https://uranime.com/sitemap.xml` if it is not already submitted.
 
-The Google Play URL is retained from the supplied implementation brief; it could not be independently resolved during this review. The live listing therefore still needs a final human/browser check before release.
+## SEO notes
+
+The homepage contains a descriptive title and meta description, canonical URL, Open Graph and X/Twitter metadata, a 1200 × 630 social image, MobileApplication JSON-LD, meaningful screenshot alt text, `robots.txt` and `sitemap.xml`. These make the site easier for crawlers and social previews to understand, but do not guarantee indexing, rich results or ranking changes. Search Console ownership/verification and indexing must be confirmed by the site owner.
